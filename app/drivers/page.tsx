@@ -35,7 +35,7 @@ export default function DriversPage() {
     <div className="space-y-8">
       <div className="flex justify-between items-center">
         <h2 className="text-3xl font-bold">운전자 관리</h2>
-        <Button onClick={() => setShowForm(!showForm)} className="bg-blue-600 hover:bg-blue-700">
+        <Button onClick={() => setShowForm(!showForm)} className="bg-blue-600 hover:bg-blue-700 text-white">
           {showForm ? '취소' : '운전자 추가'}
         </Button>
       </div>
@@ -81,7 +81,7 @@ export default function DriversPage() {
               className="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
-          <Button onClick={handleAddDriver} className="w-full mt-4 bg-green-600 hover:bg-green-700">등록</Button>
+          <Button onClick={handleAddDriver} className="w-full mt-4 bg-green-600 hover:bg-green-700 text-white">등록</Button>
         </Card>
       )}
 

@@ -1,22 +1,19 @@
-import * as React from "react";
+interface InputProps {
+  type?: string
+  placeholder?: string
+  value?: string | number
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void
+  className?: string
+}
 
-import { cn } from "@/lib/utils";
-
-export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {}
-
-const Input = React.forwardRef<HTMLInputElement, InputProps>(({ className, type, ...props }, ref) => {
+export default function Input({ type = 'text', placeholder, value, onChange, className = '' }: InputProps) {
   return (
     <input
       type={type}
-      className={cn(
-        "flex h-10 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-950 shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 disabled:cursor-not-allowed disabled:opacity-50",
-        className
-      )}
-      ref={ref}
-      {...props}
+      placeholder={placeholder}
+      value={value}
+      onChange={onChange}
+      className={`px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${className}`}
     />
-  );
-});
-Input.displayName = "Input";
-
-export { Input };
+  )
+}

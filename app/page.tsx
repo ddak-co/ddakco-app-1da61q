@@ -17,6 +17,34 @@ const mockMaintenanceAlerts = [
 
 export default function Dashboard() {
   const [selectedVehicle, setSelectedVehicle] = useState<number | null>(null)
+  const [driverName, setDriverName] = useState('')
+  const [departure, setDeparture] = useState('')
+  const [destination, setDestination] = useState('')
+  const [selectedCostVehicle, setSelectedCostVehicle] = useState('')
+  const [costType, setCostType] = useState('')
+  const [amount, setAmount] = useState('')
+
+  const handleSaveTrip = () => {
+    if (driverName && departure && destination) {
+      alert('주행 기록이 저장되었습니다.')
+      setDriverName('')
+      setDeparture('')
+      setDestination('')
+    }
+  }
+
+  const handleSaveCost = () => {
+    if (selectedCostVehicle && costType && amount) {
+      alert('비용이 기록되었습니다.')
+      setSelectedCostVehicle('')
+      setCostType('')
+      setAmount('')
+    }
+  }
+
+  const handleSetReminder = () => {
+    alert('알림이 설정되었습니다.')
+  }
 
   return (
     <div className="space-y-8">
@@ -72,7 +100,7 @@ export default function Dashboard() {
                   <p className="text-sm text-gray-700"><strong>상세정보:</strong></p>
                   <p className="text-sm text-gray-600">최근 점검: 2024-01-20</p>
                   <p className="text-sm text-gray-600">다음 정비: 45000km 주행시</p>
-                  <Button className="w-full mt-3">상세조회</Button>
+                  <Button className="w-full mt-3 bg-blue-600 hover:bg-blue-700 text-white">상세조회</Button>
                 </div>
               )}
             </Card>
@@ -90,7 +118,7 @@ export default function Dashboard() {
                   <p className="font-semibold text-red-900">{alert.vehicle}</p>
                   <p className="text-sm text-red-700">{alert.type} - {alert.dueDate}</p>
                 </div>
-                <Button className="bg-red-600 hover:bg-red-700 text-white">알림 설정</Button>
+                <Button onClick={handleSetReminder} className="bg-red-600 hover:bg-red-700 text-white">알림 설정</Button>
               </div>
             </Card>
           ))}
@@ -104,27 +132,37 @@ export default function Dashboard() {
             <input
               type="text"
               placeholder="운전자 선택"
+              value={driverName}
+              onChange={(e) => setDriverName(e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
             <input
               type="text"
               placeholder="출발지"
+              value={departure}
+              onChange={(e) => setDeparture(e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
             <input
               type="text"
               placeholder="도착지"
+              value={destination}
+              onChange={(e) => setDestination(e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
-            <Button className="w-full">주행 기록 저장</Button>
+            <Button onClick={handleSaveTrip} className="w-full bg-blue-600 hover:bg-blue-700 text-white">주행 기록 저장</Button>
           </div>
         </Card>
 
         <Card className="p-6">
           <h3 className="text-lg font-bold mb-4">비용 입력</h3>
           <div className="space-y-3">
-            <select className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-              <option>차량 선택</option>
+            <select
+              value={selectedCostVehicle}
+              onChange={(e) => setSelectedCostVehicle(e.target.value)}
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              <option value="">차량 선택</option>
               {mockVehicles.map((v) => (
                 <option key={v.id} value={v.id}>{v.name}</option>
               ))}
@@ -132,14 +170,18 @@ export default function Dashboard() {
             <input
               type="text"
               placeholder="비용 종류 (유지비, 연비 등)"
+              value={costType}
+              onChange={(e) => setCostType(e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
             <input
               type="number"
               placeholder="금액"
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
-            <Button className="w-full">비용 기록</Button>
+            <Button onClick={handleSaveCost} className="w-full bg-blue-600 hover:bg-blue-700 text-white">비용 기록</Button>
           </div>
         </Card>
       </section>

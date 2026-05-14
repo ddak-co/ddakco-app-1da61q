@@ -42,7 +42,7 @@ export default function VehiclesPage() {
     <div className="space-y-8">
       <div className="flex justify-between items-center">
         <h2 className="text-3xl font-bold">차량 목록</h2>
-        <Button onClick={() => setShowForm(!showForm)} className="bg-blue-600 hover:bg-blue-700">
+        <Button onClick={() => setShowForm(!showForm)} className="bg-blue-600 hover:bg-blue-700 text-white">
           {showForm ? '취소' : '차량 추가'}
         </Button>
       </div>
@@ -80,7 +80,7 @@ export default function VehiclesPage() {
               className="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
-          <Button onClick={handleAddVehicle} className="w-full mt-4 bg-green-600 hover:bg-green-700">등록</Button>
+          <Button onClick={handleAddVehicle} className="w-full mt-4 bg-green-600 hover:bg-green-700 text-white">등록</Button>
         </Card>
       )}
 
@@ -159,7 +159,7 @@ export default function VehiclesPage() {
                 <p className="font-semibold text-sm mt-1">{selected.fuel}%</p>
               </div>
               <div className="space-y-2 pt-4">
-                <Button className="w-full bg-blue-600 hover:bg-blue-700">정비 기록 보기</Button>
+                <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white">정비 기록 보기</Button>
                 <Button
                   onClick={() => handleDeleteVehicle(selected.id)}
                   className="w-full bg-red-600 hover:bg-red-700 text-white"

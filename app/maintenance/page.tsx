@@ -13,7 +13,6 @@ const mockMaintenanceRecords = [
 export default function MaintenancePage() {
   const [records, setRecords] = useState(mockMaintenanceRecords)
   const [showForm, setShowForm] = useState(false)
-  const [selectedDate] = useState('')
   const [newRecord, setNewRecord] = useState({
     vehicle: '기아 K5',
     type: '정기 점검',
@@ -58,7 +57,7 @@ export default function MaintenancePage() {
     <div className="space-y-8">
       <div className="flex justify-between items-center">
         <h2 className="text-3xl font-bold">정비 관리</h2>
-        <Button onClick={() => setShowForm(!showForm)} className="bg-blue-600 hover:bg-blue-700">
+        <Button onClick={() => setShowForm(!showForm)} className="bg-blue-600 hover:bg-blue-700 text-white">
           {showForm ? '취소' : '정비 일정 추가'}
         </Button>
       </div>
@@ -111,7 +110,7 @@ export default function MaintenancePage() {
               className="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
-          <Button onClick={handleAddMaintenance} className="w-full mt-4 bg-green-600 hover:bg-green-700">등록</Button>
+          <Button onClick={handleAddMaintenance} className="w-full mt-4 bg-green-600 hover:bg-green-700 text-white">등록</Button>
         </Card>
       )}
 
